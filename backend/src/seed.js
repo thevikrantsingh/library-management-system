@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { openDatabase } from './db.js';
 
 export const books = [
@@ -22,7 +23,7 @@ export function seed(db) {
   })();
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const db = openDatabase();
   seed(db);
   db.close();
